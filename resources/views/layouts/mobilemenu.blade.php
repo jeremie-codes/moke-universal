@@ -27,12 +27,12 @@
                     <a href="{{ route('cart.index') }}">Panier</a>
                 </li>
                 @auth
-                    <li class="{{ request()->routeIs('customer.orders') ? 'active' : '' }}">
-                        <a href="{{ route('customer.orders') }}">Mes commandes</a>
-                    </li>
-                    <li class="{{ request()->routeIs('customer.account*') ? 'active' : '' }}">
-                        <a href="{{ route('customer.account') }}">Mon compte</a>
-                    </li>
+                <li class="{{ request()->routeIs('customer.orders') ? 'active' : '' }}">
+                    <a href="{{ route('customer.orders') }}">Mes commandes</a>
+                </li>
+                <li class="{{ request()->routeIs('customer.account*') ? 'active' : '' }}">
+                    <a href="{{ route('customer.account') }}">Mon compte</a>
+                </li>
                 @endauth
             </ul>
         </nav>
@@ -55,5 +55,36 @@
     <!-- End .mobile-menu-wrapper -->
 </div>
 <!-- End .mobile-menu-container -->
+
+<div class="sticky-navbar">
+    <div class="sticky-info">
+        <a href="{{ route('home') }}">
+            <i class="icon-home"></i>Accueil
+        </a>
+    </div>
+    <div class="sticky-info">
+        <a href="{{ route('shop.index') }}" class="">
+            <i class="icon-bars"></i>Boutique
+        </a>
+    </div>
+    <div class="sticky-info">
+        <a href="{{ route('portfolio.index') }}" class="">
+            <i class="icon-user-2"></i>Portfolio
+        </a>
+    </div>
+    <div class="sticky-info">
+        <a href="tel:+244946085057" class="">
+            <img alt="phone" src="{{ asset('assets/images/phone.png') }}" width="30" height="30" class="pb-1">
+            <p style="margin-top: 5px;">Contact</p>
+        </a>
+    </div>
+    <div class="sticky-info">
+        <a href="{{ route('cart.index') }}" class="">
+            <i class="icon-shopping-cart position-relative">
+            </i>Panier
+        </a>
+    </div>
+</div>
+
 
 <a id="scroll-top" href="#top" title="Top" role="button"><i class="icon-angle-up"></i></a>
