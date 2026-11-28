@@ -55,28 +55,38 @@
         <footer id="footer" class="mt-0">
             <div class="container">
                 <div class="row py-5">
-                    <div class="col-md-4 d-flex justify-content-center justify-content-md-start mb-4 mb-lg-0">
-                        <a href="index.html" class="logo pe-0 pe-lg-3 ps-3 ps-md-0">
-                            <img alt="Moke Logo" width="82" height="35" src="{{ asset('assets/images/logo.png') }}">
-                        </a>
-                    </div>
+                   <div class="col-lg-4 col-sm-6">
+                       <div class="widget">
+                           <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" width="100" class="footer-logo"> <br>
+                           <p>MokeUniversal - la plateforme de commerce en ligne par excellence.</p>
+                       </div>
+                       <!-- End .widget -->
+
+                       <div class="social-icons">
+                            <a href="{{ $settings->facebook ?? '#' }}" class="social-icon social-facebook icon-facebook" target="_blank"  title="Facebook"></a>
+                            <a href="{{ $settings->twitter ?? '#' }}" class="social-icon social-twitter icon-twitter" target="_blank" title="Twitter"></a>
+                            <a href="{{ $settings->instagram ?? '#' }}" class="social-icon social-instagram icon-instagram" target="_blank" title="Instagram"></a>
+                        </div>
+                        <!-- End .social-icons -->
+                   </div>
+                   <!-- End .col-lg-4 -->
                     <div class="col-md-8 d-flex justify-content-center justify-content-md-end mb-4 mb-lg-0">
                         <div class="row">
                             <div class="col-md-6 mb-3 mb-md-0">
-                                <div class="ms-3 text-center text-md-end">
-                                    <h5 class="text-3 mb-0 text-color-light">NEW YORK</h5>
+                                <div class="text-center text-md-end">
+                                    <h5 class="text-3 mb-0 text-color-light">Angola Luanda</h5>
                                     <p class="text-3 text-color-hover-light mb-0">
                                         <i class="fab fa-whatsapp text-color-danger top-1 p-relative"></i>
-                                        <a href="tel:+1234567890" class="ps-1">(123) 465-7890</a>
+                                        <a href="tel:244946085057" class="ps-1">+244 946 085 057</a>
                                     </p>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="ms-3 text-center text-md-end">
-                                    <h5 class="text-3 mb-0 text-color-light">LOS ANGELES</h5>
+                                <div class="text-center text-md-end">
+                                    <h5 class="text-3 mb-0 text-color-light">Kinshasa, RD Congo</h5>
                                     <p class="text-3 text-color-hover-light mb-0">
                                         <i class="fab fa-whatsapp text-color-danger top-1 p-relative"></i>
-                                        <a href="tel:+1234567890" class="ps-1">(123) 465-7890</a>
+                                        <a href="tel:243816074527" class="ps-1">+243 816 074 527</a>
                                     </p>
                                 </div>
                             </div>
@@ -94,9 +104,10 @@
                         <div
                             class="col-md-8 d-flex align-items-center justify-content-center justify-content-md-end mb-4 mb-lg-0">
                             <p><i class="far fa-envelope text-color-danger top-1 p-relative"></i><a
-                                    href="https://www.okler.net/cdn-cgi/l/email-protection#9df0fcf4f1ddf8e5fcf0edf1f8b3fef2f0"
-                                    class="text-color-hover-light ps-1"><span class="__cf_email__"
-                                        data-cfemail="3954585055795c41585449555c175a5654">[email&#160;protected]</span></a>
+                                    href="mailto:manuelmoke018@gmail.com"
+                                    class="text-color-hover-light ps-1"><span class="__cf_email__">
+                                    manuelmoke018@gmail.com
+                                </span></a>
                             </p>
                             <ul
                                 class="footer-social-icons social-icons social-icons-clean social-icons-icon-light ms-3">

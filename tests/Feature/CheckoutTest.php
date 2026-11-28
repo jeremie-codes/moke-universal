@@ -41,6 +41,7 @@ class CheckoutTest extends TestCase
             'category_id' => $category->id,
             'title' => 'Produit de test',
             'type' => 'book',
+            'destination_countries' => ['CD', 'FR'],
             'price' => '15.00',
             'stock' => 4,
             'is_active' => true,
@@ -53,6 +54,7 @@ class CheckoutTest extends TestCase
             'email' => 'client@example.com',
             'phone' => '+33123456789',
             'address' => '10 rue du Test, Paris',
+            'country' => 'FR',
             'payment_method' => 'mobile',
             'payment_phone' => '243999999999',
         ])->assertRedirect();
@@ -60,6 +62,7 @@ class CheckoutTest extends TestCase
         $order = Order::query()->with('items')->firstOrFail();
 
         $this->assertSame('pending', $order->status);
+        $this->assertSame('FR', $order->country);
         $this->assertSame('15.00', $order->subtotal);
         $this->assertSame('15.00', $order->total);
         $this->assertSame(1, $order->items->count());
@@ -167,6 +170,7 @@ class CheckoutTest extends TestCase
             'email' => 'client@example.com',
             'phone' => '+33123456789',
             'address' => '10 rue du Test, Paris',
+            'country' => 'CD',
             'payment_method' => 'mobile',
             'payment_phone' => '243999999999',
         ])->assertRedirect();
@@ -179,5 +183,49 @@ class CheckoutTest extends TestCase
         $this->assertSame($deliveryType->id, $orderItem->delivery_type_id);
         $this->assertSame('Livraison à domicile', $orderItem->delivery_type_label);
         $this->assertSame('15.00', $orderItem->price);
+    }
+
+    public function test_checkout_only_offers_and_accepts_countries_supported_by_every_cart_product(): void
+    {
+        $category = Category::create(['name' => 'Test']);
+        $firstProduct = Product::create([
+            'category_id' => $category->id,
+            'title' => 'Premier produit',
+            'type' => 'book',
+            'destination_countries' => ['CD', 'FR'],
+            'price' => '10.00',
+            'stock' => 3,
+            'is_active' => true,
+        ]);
+        $secondProduct = Product::create([
+            'category_id' => $category->id,
+            'title' => 'Deuxième produit',
+            'type' => 'book',
+            'destination_countries' => ['FR', 'BE'],
+            'price' => '12.00',
+            'stock' => 3,
+            'is_active' => true,
+        ]);
+
+        $this->postJson(route('cart.items.store'), ['product_id' => $firstProduct->id])->assertOk();
+        $this->postJson(route('cart.items.store'), ['product_id' => $secondProduct->id])->assertOk();
+
+        $this->get(route('checkout.index'))
+            ->assertOk()
+            ->assertSee('value="FR"', false)
+            ->assertDontSee('value="CD"', false)
+            ->assertDontSee('value="BE"', false);
+
+        $this->post(route('checkout.store'), [
+            'fullname' => 'Client Test',
+            'email' => 'client@example.com',
+            'phone' => '+33123456789',
+            'address' => '10 rue du Test',
+            'country' => 'CD',
+            'payment_method' => 'mobile',
+            'payment_phone' => '243999999999',
+        ])->assertSessionHasErrors('country');
+
+        $this->assertDatabaseCount('orders', 0);
     }
 }

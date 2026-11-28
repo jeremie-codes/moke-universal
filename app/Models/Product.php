@@ -23,6 +23,7 @@ class Product extends Model implements HasMedia
         'slug',
         'description',
         'type',
+        'destination_countries',
         'price',
         'old_price',
         'stock',
@@ -37,6 +38,7 @@ class Product extends Model implements HasMedia
     protected $casts = [
         'is_featured' => 'boolean',
         'is_published' => 'boolean',
+        'destination_countries' => 'array',
         'published_at' => 'datetime',
         'price' => 'decimal:2',
         'old_price' => 'decimal:2',

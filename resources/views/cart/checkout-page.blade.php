@@ -129,6 +129,17 @@
                         data-checkout-details>
                         @csrf
                         <input type="hidden" name="customer_mode" value="{{ $customerMode }}">
+                        <div class="form-group">
+                            <label for="country">Pays de destination <abbr class="required" title="obligatoire">*</abbr></label>
+                            <select id="country" name="country" class="form-control" required>
+                                <option value="">Choisir un pays</option>
+                                @foreach ($destinationCountries as $countryCode => $countryName)
+                                    <option value="{{ $countryCode }}" @selected(old('country') === $countryCode)>
+                                        {{ $countryName }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                         @auth
                             <div class="checkout-delivery-summary card card-body bg-light mb-4 d-flex flex-row justify-content-between align-items-start">
                                 <div>

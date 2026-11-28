@@ -36,6 +36,10 @@ class OrdersTable
                     ->label('Téléphone')
                     ->searchable(),
 
+                TextColumn::make('country')
+                    ->label('Pays de destination')
+                    ->formatStateUsing(fn (?string $state): string => config("countries.{$state}", '—')),
+
                 TextColumn::make('total')
                     ->label('Total')
                     ->money('USD')

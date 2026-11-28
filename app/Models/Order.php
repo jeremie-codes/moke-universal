@@ -17,6 +17,7 @@ class Order extends Model
         'email',
         'phone',
         'address',
+        'country',
         'subtotal',
         'total',
         'status'

@@ -18,21 +18,24 @@
                    </div>
                    <!-- End .col-lg-4 -->
 
-
                    <div class="col-lg-4 col-sm-6">
                        <div class="widget">
                            <h4 class="widget-title">Contact Info</h4>
                            <ul class="contact-info">
                                <li>
-                                   <span class="contact-info-label">Address:</span> {{ $settings->address ?? "Adress non définie" }}
+                                    <span class="contact-info-label">Address</span> Angola Luanda
+                                    <br>
+                                    <a href="tel:244946085057">+244 946 085 057</a>
                                </li>
                                <li>
-                                   <span class="contact-info-label">Phone:</span><a href="tel:{{ $settings->phone ?? '' }}">{{ $settings->phone ?? '(Numéro non défini)' }}</a>
+                                   <span class="contact-info-label">Address:</span> Kinshasa, RD Congo
+                                   <br>
+                                   <a href="tel:243816074527">+243 816 074 527</a>
                                </li>
                                <li>
                                     <span class="contact-info-label">Email:</span>
-                                    <a href="mailto:{{ $settings->email ?? '' }}">
-                                        {{ $settings->email ?? 'Email non défini' }}
+                                    <a href="mailto:manuelmoke018@gmail.com">
+                                        manuelmoke018@gmail.com
                                     </a>
                                </li>
                            </ul>

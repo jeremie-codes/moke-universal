@@ -26,9 +26,24 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->with('error', 'Votre panier est vide.');
         }
 
+        $destinationCountries = collect(config('countries'));
+        foreach ($cartItems as $item) {
+            $productCountries = $item->product?->destination_countries ?? [];
+            if ($productCountries !== []) {
+                $destinationCountries = $destinationCountries->only($productCountries);
+            }
+        }
+
+        if ($destinationCountries->isEmpty()) {
+            return redirect()->route('cart.index')->with(
+                'error',
+                'Les produits de votre panier ne peuvent pas être livrés dans un même pays. Modifiez votre panier pour continuer.'
+            );
+        }
+
         $subtotal = $cartItems->sum(fn ($item) => (float) $item->price * $item->quantity);
 
-        return view('cart.checkout-page', compact('cartItems', 'subtotal'));
+        return view('cart.checkout-page', compact('cartItems', 'subtotal', 'destinationCountries'));
     }
 
     public function store(Request $request, FlexpaieService $flexpay)
@@ -38,6 +53,7 @@ class CheckoutController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:40'],
             'address' => ['required', 'string', 'max:2000'],
+            'country' => ['required', 'string', 'size:2', Rule::in(array_keys(config('countries')))],
             'payment_method' => ['required', Rule::in(['mobile', 'card'])],
             'payment_phone' => ['nullable', 'string', 'max:40', 'required_if:payment_method,mobile'],
         ]);
@@ -70,6 +86,13 @@ class CheckoutController extends Controller
                 if (!$item->product || !$item->product->is_active || $item->quantity > $item->availableStock()) {
                     throw ValidationException::withMessages([
                         'cart' => 'Un produit de votre panier n’est plus disponible dans la quantité demandée.',
+                    ]);
+                }
+
+                $destinationCountries = $item->product->destination_countries ?? [];
+                if ($destinationCountries !== [] && ! in_array($validated['country'], $destinationCountries, true)) {
+                    throw ValidationException::withMessages([
+                        'country' => 'Un produit de votre panier ne peut pas être livré dans le pays sélectionné.',
                     ]);
                 }
 

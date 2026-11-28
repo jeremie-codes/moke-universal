@@ -45,6 +45,15 @@ class ProductForm
                                 'clothing' => 'Vêtement',
                             ])
                             ->required(),
+                        Select::make('destination_countries')
+                            ->label('Pays de destination disponibles')
+                            ->helperText('Sélectionnez les pays dans lesquels cet article peut être livré.')
+                            ->options(config('countries'))
+                            ->multiple()
+                            ->searchable()
+                            ->preload()
+                            ->required()
+                            ->columnSpanFull(),
                         RichEditor::make('description')
                             ->columnSpanFull(),
                     ])

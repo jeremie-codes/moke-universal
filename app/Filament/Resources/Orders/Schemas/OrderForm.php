@@ -46,6 +46,12 @@ class OrderForm
                             ->required()
                             ->columnSpanFull(),
 
+                        Select::make('country')
+                            ->label('Pays de destination')
+                            ->options(config('countries'))
+                            ->searchable()
+                            ->nullable(),
+
                     ]),
 
 
