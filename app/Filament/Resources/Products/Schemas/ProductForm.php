@@ -69,7 +69,7 @@ class ProductForm
                             ->multiple()
                             ->reorderable()
                             ->image()
-                            ->maxSize(5120),
+                            ->maxSize(3072),
                     ]),
 
                 Section::make('Fichier numérique')
@@ -81,7 +81,7 @@ class ProductForm
                             ->directory('product-files')
                             ->visibility('private')
                             ->acceptedFileTypes(['application/pdf'])
-                            ->maxSize(51200),
+                            ->maxSize(20480),
                     ]),
 
                 Section::make('Tarification')
