@@ -77,9 +77,8 @@ class ProductForm
                     ->schema([
                         FileUpload::make('file_path')
                             ->label('Fichier PDF')
-                            ->disk('local')
+                            ->disk('public')
                             ->directory('product-files')
-                            ->visibility('private')
                             ->acceptedFileTypes(['application/pdf'])
                             ->maxSize(22480),
                     ]),
