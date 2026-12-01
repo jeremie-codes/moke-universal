@@ -81,7 +81,7 @@ class ProductForm
                             ->directory('product-files')
                             ->visibility('private')
                             ->acceptedFileTypes(['application/pdf'])
-                            ->maxSize(20480),
+                            ->maxSize(22480),
                     ]),
 
                 Section::make('Tarification')
