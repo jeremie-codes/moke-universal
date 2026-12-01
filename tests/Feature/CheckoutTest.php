@@ -77,6 +77,22 @@ class CheckoutTest extends TestCase
         ]);
     }
 
+    public function test_mobile_payment_requires_a_congolese_number_with_nine_local_digits(): void
+    {
+        $this->from(route('checkout.index'))
+            ->post(route('checkout.store'), [
+                'fullname' => 'Client Test',
+                'email' => 'client@example.com',
+                'phone' => '+243123456789',
+                'address' => '10 rue du Test',
+                'country' => 'CD',
+                'payment_method' => 'mobile',
+                'payment_phone' => '999999999',
+            ])
+            ->assertRedirect(route('checkout.index'))
+            ->assertSessionHasErrors('payment_phone');
+    }
+
     public function test_payment_status_check_marks_the_order_as_paid(): void
     {
         $order = Order::create([

@@ -20,6 +20,7 @@ Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('car
 Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/account/login', [CustomerAccountController::class, 'loginPage'])->name('account.index');
 Route::post('/checkout/login', [CustomerAccountController::class, 'login'])->middleware('throttle:5,1')->name('customer.login');
 Route::post('/checkout/register', [CustomerAccountController::class, 'register'])->name('customer.register');
 Route::post('/logout', [CustomerAccountController::class, 'logout'])->middleware('auth')->name('customer.logout');

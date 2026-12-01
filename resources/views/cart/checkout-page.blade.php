@@ -183,7 +183,7 @@
                             <div class="custom-control custom-radio mb-2">
                                 <input class="custom-control-input" id="payment-mobile" name="payment_method" type="radio" value="mobile"
                                     @checked(old('payment_method', 'mobile') === 'mobile')>
-                                <label class="custom-control-label" for="payment-mobile">Mobile Money</label>
+                                <label class="custom-control-label" for="payment-mobile">Mobile Money <br> <small>Disponible seulement pour les réseaux de la RDC</small> </label>
                             </div>
                             <div class="custom-control custom-radio">
                                 <input class="custom-control-input" id="payment-card" name="payment_method" type="radio" value="card"
@@ -194,13 +194,18 @@
 
                         <div class="form-group" data-payment-phone-group>
                             <label for="payment-phone">Numéro Mobile Money <abbr class="required" title="obligatoire">*</abbr></label>
-                            <input id="payment-phone" name="payment_phone" type="tel"
-                                class="form-control @error('payment_phone') is-invalid @enderror"
-                                value="{{ old('payment_phone') }}" autocomplete="tel" maxlength="40"
-                                data-payment-phone>
+                            <div class="input-group">
+                                <span class="input-group-text" aria-hidden="true">+243</span>
+                                <input id="payment-phone" type="tel"
+                                    class="form-control @error('payment_phone') is-invalid @enderror"
+                                    value="{{ substr(preg_replace('/\D+/', '', (string) old('payment_phone', '')), -9) }}"
+                                    autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{9}" maxlength="9"
+                                    data-payment-phone>
+                            </div>
+                            <input type="hidden" name="payment_phone" value="{{ old('payment_phone') }}" data-payment-phone-value>
                             <small class="form-text text-muted">Ce numéro sera utilisé uniquement pour le paiement Mobile Money.</small>
                             @error('payment_phone')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                         </div>
 
@@ -270,6 +275,7 @@
     (() => {
         const paymentPhoneGroup = document.querySelector('[data-payment-phone-group]');
         const paymentPhone = document.querySelector('[data-payment-phone]');
+        const paymentPhoneValue = document.querySelector('[data-payment-phone-value]');
         const paymentMethods = document.querySelectorAll('input[name="payment_method"]');
         const customerModes = document.querySelectorAll('input[name="customer_mode"]');
         const customerPanels = document.querySelectorAll('[data-customer-panel]');
@@ -281,6 +287,14 @@
             paymentPhoneGroup.classList.toggle('d-none', !isMobilePayment);
             paymentPhone.required = isMobilePayment;
         };
+
+        paymentPhone.addEventListener('input', () => {
+            paymentPhone.value = paymentPhone.value.replace(/\D/g, '').slice(0, 9);
+        });
+        paymentPhone.form.addEventListener('submit', () => {
+            const isMobilePayment = document.querySelector('input[name="payment_method"]:checked')?.value === 'mobile';
+            paymentPhoneValue.value = isMobilePayment ? `243${paymentPhone.value}` : '';
+        });
 
         paymentMethods.forEach((method) => method.addEventListener('change', updatePaymentPhone));
         updatePaymentPhone();

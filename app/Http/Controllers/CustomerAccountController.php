@@ -13,12 +13,22 @@ use Illuminate\Validation\ValidationException;
 
 class CustomerAccountController extends Controller
 {
+    public function loginPage()
+    {
+        if (Auth::check()) {
+            return redirect()->route('customer.account');
+        }
+
+        return view('cart.login');
+    }
+
     public function login(Request $request)
     {
         $validated = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ]);
+        $redirectToAccount = $request->input('redirect') === 'account.index';
         $previousSessionId = $request->session()->getId();
 
         if (! Auth::attempt($validated)) {
@@ -30,7 +40,9 @@ class CustomerAccountController extends Controller
         $request->session()->regenerate();
         $this->claimCart($previousSessionId, $request->session()->getId(), $request->user());
 
-        return redirect()->route('checkout.index')->with('status', 'Vous êtes connecté. Vous pourrez suivre vos commandes depuis votre compte.');
+        return redirect()
+            ->route($redirectToAccount ? 'customer.account' : 'checkout.index')
+            ->with('status', 'Vous êtes connecté. Vous pourrez suivre vos commandes depuis votre compte.');
     }
 
     public function register(Request $request)

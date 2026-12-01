@@ -91,6 +91,28 @@ class CustomerAccountTest extends TestCase
             ->assertSeeText($product->title);
     }
 
+    public function test_customer_can_open_the_login_page_and_sign_in_outside_checkout(): void
+    {
+        $user = User::create([
+            'name' => 'Compte Client',
+            'email' => 'existing@example.com',
+            'password' => 'password-123',
+        ]);
+
+        $this->get(route('account.index'))
+            ->assertOk()
+            ->assertSeeText('Se connecter')
+            ->assertSee('name="redirect" value="account.index"', false);
+
+        $this->post(route('customer.login'), [
+            'email' => 'existing@example.com',
+            'password' => 'password-123',
+            'redirect' => 'account.index',
+        ])->assertRedirect(route('customer.account'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_guest_can_choose_anonymous_checkout_and_account_creation(): void
     {
         $product = $this->createProduct();

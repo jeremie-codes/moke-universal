@@ -96,6 +96,10 @@
                     <li class="{{ request()->routeIs('home') ? 'active' : '' }}"><a  href="{{ route('home') }}">Accueil</a></li>
                     <li class="{{ request()->routeIs('shop.index') ? 'active' : '' }}"><a href="{{ route('shop.index') }}">Boutique</a></li>
                     <li class="{{ request()->routeIs('portfolio.index') ? 'active' : '' }}"><a href="{{ route('portfolio.index') }}">Portfolio</a></li>
+                    @guest
+                        <li class="{{ request()->routeIs('account.index') ? 'active' : '' }}"><a href="{{ route('account.index') }}">Mon Compte</a></li>
+                    @endguest
+
                     @auth
                         <li class="{{ request()->routeIs('customer.orders') ? 'active' : '' }}">
                             <a href="{{ route('customer.orders') }}">Mes commandes</a>

@@ -55,7 +55,7 @@ class CheckoutController extends Controller
             'address' => ['required', 'string', 'max:2000'],
             'country' => ['required', 'string', 'size:2', Rule::in(array_keys(config('countries')))],
             'payment_method' => ['required', Rule::in(['mobile', 'card'])],
-            'payment_phone' => ['nullable', 'string', 'max:40', 'required_if:payment_method,mobile'],
+            'payment_phone' => ['nullable', 'string', 'regex:/^243[0-9]{9}$/', 'required_if:payment_method,mobile'],
         ]);
 
         [$order, $payment] = DB::transaction(function () use ($request, $validated) {
